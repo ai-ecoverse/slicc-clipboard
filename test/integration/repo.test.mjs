@@ -33,6 +33,10 @@ describe('the repository', () => {
       assert.match(ci, new RegExp(`^  ${scope}: write$`, 'm'), scope);
     }
     assert.match(ci, /^ {2}actions: read$/m);
+    assert.match(
+      ci,
+      /^ {2}group: ci-\$\{\{ github\.event\.pull_request\.number \|\| github\.ref \}\}$/m
+    );
     assert.match(ci, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
     const glob = /^\s*test-glob:\s*(\S+)$/m.exec(ci)?.[1];
     assert.ok(glob && pkg.scripts.test.endsWith(` ${glob}`), pkg.scripts.test);
