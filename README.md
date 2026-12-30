@@ -1,5 +1,7 @@
 # slicc-clipboard
 
+![A felt kangaroo carries a clipboard in its pouch](https://raw.githubusercontent.com/ai-ecoverse/slicc-clipboard/main/docs/hero.webp)
+
 Clipboard commands for SLICC: `pbcopy`, `pbpaste`, `xclip`, `xsel`, `wl-copy` and `wl-paste`, as POSIX `sh` scripts over the kernel's `/dev/clipboard` character device. Programs that shell out to a clipboard tool, such as `gh` through [atotto/clipboard](https://github.com/atotto/clipboard), find one whichever they look for.
 
 `sccopy` (stdin to the clipboard) and `scpaste` (the clipboard to stdout) work the same everywhere: in SLICC they are `pbcopy` and `pbpaste`, and on macOS, Linux and Windows they hand off to the platform's own clipboard tool (see [On a host](#on-a-host)).
